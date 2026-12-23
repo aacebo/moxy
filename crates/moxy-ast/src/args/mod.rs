@@ -85,7 +85,7 @@ impl Parse for GenericArgument {
             let ident = <_ as Parse>::parse(parser)?;
             let generics: Option<AngleArguments> = <_ as Parse>::parse(parser)?;
 
-            if <Token![:]>::peek(parser.cursor()) {
+            if !<Token![::]>::peek(parser.cursor()) && <Token![:]>::peek(parser.cursor()) {
                 let colon_punct = <_ as Parse>::parse(parser)?;
                 let bounds = List::parse_nonempty(parser)?;
 

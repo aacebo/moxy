@@ -398,3 +398,9 @@ fn remaining_expression_public_variants_match_rendered_syntax() {
         assert_eq!(moxy::fmt!(&expression).unwrap(), expected);
     }
 }
+
+#[test]
+fn type_paths_in_turbofish() {
+    let result: Result<Expr, _> = moxy::parse!("x::<dep::X>()");
+    assert!(result.is_ok());
+}
